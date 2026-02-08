@@ -1,0 +1,45 @@
+<div class="card">
+    <h3>Part 2: Recurrence Pattern Generator</h3>
+
+    <div class="form-row">
+        <div class="form-group flex-1">
+            <label>Recurrence Pattern</label>
+            <select [ngModel]="pattern()" (ngModelChange)="pattern.set($event)" class="form-control">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+            </select>
+        </div>
+
+        <div class="form-group flex-1">
+            <label>Time</label>
+            <input type="time" [ngModel]="time()" (ngModelChange)="time.set($event)" class="form-control">
+        </div>
+    </div>
+
+    <div *ngIf="pattern() === 'weekly'" class="sub-section">
+        <label>Days of Week</label>
+        <div class="days-flex">
+            <div *ngFor="let day of weekdays(); let i = index" class="day-check">
+                <input type="checkbox" [checked]="day.selected" (change)="updateDay(i, $any($event.target).checked)"
+                    [id]="'day-'+i">
+                <label [for]="'day-'+i">{{ day.name }}</label>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="pattern() === 'monthly'" class="sub-section">
+        <div class="form-group">
+            <label>Day of Month</label>
+            <input type="number" min="1" max="31" [ngModel]="dayOfMonth()" (ngModelChange)="dayOfMonth.set($event)"
+                class="form-control">
+        </div>
+    </div>
+
+    <div class="description-section">
+        <label>Generated Description</label>
+        <div class="description-card">
+            {{ description() }}
+        </div>
+    </div>
+</div>

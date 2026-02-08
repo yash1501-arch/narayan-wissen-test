@@ -1,0 +1,47 @@
+<div class="card">
+    <h3>Part 1: Cron Expression Evaluator</h3>
+    <div class="form-row">
+        <div class="form-group flex-1">
+            <label>Cron Expression</label>
+            <input [ngModel]="expression()" (ngModelChange)="expression.set($event)" placeholder="* * * * * *"
+                class="form-control" />
+        </div>
+    </div>
+
+    <div class="parsed-section">
+        <label>Parsed Fields</label>
+        <div *ngIf="parsed()" class="field-list">
+            <div class="field-row">
+                <span class="field-label">Seconds</span>
+                <span class="field-value">{{ parsed()?.seconds?.value }} {{ parsed()?.seconds?.active ? '(active)' :
+                    '(inactive)' }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Minutes</span>
+                <span class="field-value">{{ parsed()?.minutes?.value }} {{ parsed()?.minutes?.active ? '(active)' :
+                    '(inactive)' }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Hours</span>
+                <span class="field-value">{{ parsed()?.hours?.value }} {{ parsed()?.hours?.active ? '(active)' :
+                    '(inactive)' }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Days</span>
+                <span class="field-value">{{ parsed()?.dayOfMonth?.value }} {{ parsed()?.dayOfMonth?.active ? '(active)'
+                    : '(inactive)' }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Month</span>
+                <span class="field-value">{{ parsed()?.month?.value }} {{ parsed()?.month?.active ? '(active)' :
+                    '(inactive)' }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Day of Week</span>
+                <span class="field-value">{{ parsed()?.dayOfWeek?.value }} {{ parsed()?.dayOfWeek?.active ? '(active)' :
+                    '(inactive)' }}</span>
+            </div>
+        </div>
+        <div *ngIf="error()" class="error-text">{{ error() }}</div>
+    </div>
+</div>
